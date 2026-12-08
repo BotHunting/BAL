@@ -115,7 +115,7 @@
                     <span class="font-bold text-2xl tracking-wider">BAGUS ABADI <span
                             class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">LAS</span></span>
                 </div>
-                <div class="hidden md:flex space-x-8">
+                <div class="hidden md:flex space-x-5 lg:space-x-7">
                     <a href="#beranda"
                         class="text-sm font-medium hover:text-orange-400 transition relative group">Beranda<span
                             class="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full"></span></a>
@@ -127,6 +127,12 @@
                             class="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full"></span></a>
                     <a href="#lokasi"
                         class="text-sm font-medium hover:text-orange-400 transition relative group">Lokasi<span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full"></span></a>
+                    <a href="#faq"
+                        class="text-sm font-medium hover:text-orange-400 transition relative group">FAQ<span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full"></span></a>
+                    <a href="#konsultasi"
+                        class="text-sm font-medium hover:text-orange-400 transition relative group">Konsultasi<span
                             class="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full"></span></a>
                     <a href="#kontak"
                         class="text-sm font-medium bg-orange-600 hover:bg-orange-700 px-5 py-2 rounded-full transition shadow-lg shadow-orange-600/30">Hubungi
@@ -157,6 +163,12 @@
                 <a href="#lokasi"
                     class="block px-3 py-3 rounded-md text-base font-medium hover:bg-slate-700 hover:text-orange-400 transition"
                     onclick="toggleMobileMenu()">Lokasi</a>
+                <a href="#faq"
+                    class="block px-3 py-3 rounded-md text-base font-medium hover:bg-slate-700 hover:text-orange-400 transition"
+                    onclick="toggleMobileMenu()">FAQ</a>
+                <a href="#konsultasi"
+                    class="block px-3 py-3 rounded-md text-base font-medium hover:bg-slate-700 hover:text-orange-400 transition"
+                    onclick="toggleMobileMenu()">Konsultasi</a>
                 <a href="#kontak"
                     class="block px-3 py-3 rounded-md text-base font-medium text-orange-400 hover:bg-slate-700 transition"
                     onclick="toggleMobileMenu()">Kontak</a>
@@ -293,6 +305,10 @@
                     <p class="mt-4 text-gray-600">Dokumentasi aktivitas bengkel dan hasil pengerjaan kami.</p>
                 </div>
 
+                <!-- Filter kategori galeri (dirender oleh JavaScript) -->
+                <div id="gallery-filters" class="flex flex-wrap justify-center gap-3 mb-10" role="group"
+                    aria-label="Filter kategori galeri"></div>
+
                 <!-- Swiper Container -->
                 <div class="swiper mySwiper pb-12 px-4">
                     <div class="swiper-wrapper">
@@ -309,6 +325,69 @@
             </div>
         </section>
 
+        <section id="konsultasi" class="py-20 bg-slate-50">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-4">Konsultasi & Estimasi</h2>
+                    <div class="w-24 h-1.5 bg-gradient-to-r from-orange-500 to-orange-300 mx-auto rounded-full"></div>
+                    <p class="mt-4 text-gray-600">Isi formulir singkat di bawah, lalu lanjutkan ke WhatsApp untuk
+                        mendapat estimasi awal dari tim kami.</p>
+                </div>
+
+                <form id="consultation-form"
+                    class="bg-white rounded-2xl p-6 sm:p-8 shadow-lg border border-gray-100 space-y-6">
+                    <div>
+                        <label for="cf-jenis" class="block text-sm font-semibold text-slate-900 mb-2">Jenis
+                            Pekerjaan <span class="text-orange-500">*</span></label>
+                        <select id="cf-jenis" name="jenis" required
+                            class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
+                            <option value="" disabled selected>Pilih jenis pekerjaan</option>
+                            <option value="Kanopi">Kanopi</option>
+                            <option value="Pagar">Pagar</option>
+                            <option value="Railing / Balkon">Railing / Balkon</option>
+                            <option value="Plafon PVC">Plafon PVC</option>
+                            <option value="Kitchen Set">Kitchen Set</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="cf-ukuran" class="block text-sm font-semibold text-slate-900 mb-2">Estimasi
+                            Ukuran / Panjang</label>
+                        <input type="text" id="cf-ukuran" name="ukuran" placeholder="cth: 4x6 meter, pagar 12 meter"
+                            class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
+                    </div>
+
+                    <div>
+                        <label for="cf-material" class="block text-sm font-semibold text-slate-900 mb-2">Material /
+                            Rangka</label>
+                        <select id="cf-material" name="material"
+                            class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
+                            <option value="" selected>Belum tahu / perlu saran</option>
+                            <option value="Baja ringan">Baja ringan</option>
+                            <option value="Besi hollow">Besi hollow</option>
+                            <option value="Stainless steel">Stainless steel</option>
+                            <option value="Las / polos">Las / polos</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="cf-lokasi" class="block text-sm font-semibold text-slate-900 mb-2">Lokasi
+                            Proyek <span class="text-orange-500">*</span></label>
+                        <input type="text" id="cf-lokasi" name="lokasi" required
+                            placeholder="cth: Tarikolot, Citeureup"
+                            class="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-500 hover:to-green-600 text-white font-semibold py-4 px-8 rounded-full shadow-lg shadow-green-600/30 transition duration-300 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i> Kirim via WhatsApp
+                    </button>
+                    <p id="form-status" class="text-sm text-green-600 text-center hidden" role="status"></p>
+                </form>
+            </div>
+        </section>
+
         <section id="lokasi" class="py-20 bg-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
@@ -322,6 +401,77 @@
                         src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3964.172359808709!2d106.8939054!3d-6.4998519!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c1acfeed181b%3A0x94162a52ac93df0c!2sBagus%20Abadi%20Las!5e0!3m2!1sid!2sid!4v1771262936865!5m2!1sid!2sid"
                         class="w-full" height="450" style="border:0;" allowfullscreen="" loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade" title="Peta Lokasi Bagus Abadi Las"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="py-20 bg-white">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-4">Pertanyaan Umum</h2>
+                    <div class="w-24 h-1.5 bg-gradient-to-r from-orange-500 to-orange-300 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="border border-gray-200 rounded-xl overflow-hidden bg-white">
+                        <h3>
+                            <button type="button" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1"
+                                class="faq-btn w-full flex justify-between items-center gap-4 px-6 py-4 text-left font-semibold text-slate-900 hover:bg-slate-50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-500">
+                                <span>Apakah perlu survei lokasi dulu sebelum estimasi?</span>
+                                <i class="fa-solid fa-chevron-down text-orange-500 transition-transform duration-300 shrink-0" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" class="hidden px-6 pb-5 text-gray-600 leading-relaxed">
+                            Ya, survei singkat sangat membantu agar ukuran dan kebutuhan material akurat. Survei bisa
+                            dilakukan ke lokasi proyek Anda atau dengan membawa ukuran/gambar dari rumah. Setelah
+                            survei, tim kami akan memberikan estimasi biaya dan waktu pengerjaan.
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-xl overflow-hidden bg-white">
+                        <h3>
+                            <button type="button" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2"
+                                class="faq-btn w-full flex justify-between items-center gap-4 px-6 py-4 text-left font-semibold text-slate-900 hover:bg-slate-50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-500">
+                                <span>Berapa lama waktu pengerjaan?</span>
+                                <i class="fa-solid fa-chevron-down text-orange-500 transition-transform duration-300 shrink-0" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" class="hidden px-6 pb-5 text-gray-600 leading-relaxed">
+                            Tergantung jenis dan ukuran pekerjaan. Untuk struktur ringan seperti pagar atau railing,
+                            pengerjaan umumnya selesai dalam hitungan hari setelah survei dan kesepakatan. Estimasi
+                            waktu pasti akan diinformasikan sebelum proyek dimulai.
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-xl overflow-hidden bg-white">
+                        <h3>
+                            <button type="button" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3"
+                                class="faq-btn w-full flex justify-between items-center gap-4 px-6 py-4 text-left font-semibold text-slate-900 hover:bg-slate-50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-500">
+                                <span>Material apa saja yang bisa dipilih?</span>
+                                <i class="fa-solid fa-chevron-down text-orange-500 transition-transform duration-300 shrink-0" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" class="hidden px-6 pb-5 text-gray-600 leading-relaxed">
+                            Rangka tersedia dalam baja ringan, besi hollow, dan stainless steel. Untuk penutup
+                            tersedia spandek, alderon, kaca, hingga PVC — menyesuaikan kebutuhan dan anggaran Anda.
+                            Tim kami akan membantu memilih material yang paling cocok.
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-xl overflow-hidden bg-white">
+                        <h3>
+                            <button type="button" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4"
+                                class="faq-btn w-full flex justify-between items-center gap-4 px-6 py-4 text-left font-semibold text-slate-900 hover:bg-slate-50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-500">
+                                <span>Bagaimana sistem pemesanan dan garansi?</span>
+                                <i class="fa-solid fa-chevron-down text-orange-500 transition-transform duration-300 shrink-0" aria-hidden="true"></i>
+                            </button>
+                        </h3>
+                        <div id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" class="hidden px-6 pb-5 text-gray-600 leading-relaxed">
+                            Pemesanan diawali dengan DP untuk mulai produksi, lalu pelunasan saat serah terima.
+                            Anda akan mendapatkan update progres pengerjaan, dan sambungan las serta hasil akhir
+                            diberikan garansi sesuai kesepakatan.
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -377,10 +527,27 @@
         class="fixed inset-0 z-[100] hidden bg-black bg-opacity-90 flex items-center justify-center p-4 backdrop-blur-sm"
         role="dialog" aria-modal="true" aria-label="Pratinjau gambar galeri" onclick="closeModal()">
         <button type="button" onclick="closeModal()" aria-label="Tutup pratinjau"
-            class="absolute top-6 right-6 text-white text-5xl font-bold hover:text-orange-500 transition duration-300">&times;</button>
-        <img id="modalImage" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl object-contain" src=""
-            alt="Pratinjau galeri Bagus Abadi Las" onclick="event.stopPropagation()">
+            class="absolute top-6 right-6 text-white text-5xl font-bold hover:text-orange-500 transition duration-300 z-10">&times;</button>
+        <button type="button" id="modalPrev" aria-label="Foto sebelumnya"
+            onclick="event.stopPropagation(); modalNav(-1)"
+            class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-orange-600 text-white text-xl flex items-center justify-center transition duration-300">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <div class="flex flex-col items-center max-w-5xl">
+            <img id="modalImage" class="max-w-full max-h-[75vh] rounded-lg shadow-2xl object-contain"
+                src="" alt="Pratinjau galeri Bagus Abadi Las" onclick="event.stopPropagation()">
+            <p id="modalCaption" class="mt-4 text-white/90 text-center text-sm sm:text-base px-4"></p>
+        </div>
+        <button type="button" id="modalNext" aria-label="Foto berikutnya"
+            onclick="event.stopPropagation(); modalNav(1)"
+            class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-orange-600 text-white text-xl flex items-center justify-center transition duration-300">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
     </div>
+
+    <!-- GENERATED:GALLERY_DATA_START -->
+    <script>window.GALLERY_DATA = [{"src":"img/1.jpg","category":"lainnya","title":""},{"src":"img/2.jpg","category":"lainnya","title":""},{"src":"img/3.jpg","category":"lainnya","title":""},{"src":"img/4.jpg","category":"lainnya","title":""},{"src":"img/5.jpg","category":"lainnya","title":""},{"src":"img/6.jpg","category":"lainnya","title":""},{"src":"img/7.jpg","category":"lainnya","title":""},{"src":"img/8.jpg","category":"lainnya","title":""},{"src":"img/9.jpg","category":"lainnya","title":""},{"src":"img/10.jpg","category":"lainnya","title":""},{"src":"img/11.jpg","category":"lainnya","title":""},{"src":"img/12.jpg","category":"lainnya","title":""},{"src":"img/13.jpg","category":"lainnya","title":""},{"src":"img/14.jpg","category":"lainnya","title":""},{"src":"img/15.jpg","category":"lainnya","title":""},{"src":"img/16.jpg","category":"lainnya","title":""},{"src":"img/17.jpg","category":"lainnya","title":""},{"src":"img/18.jpg","category":"lainnya","title":""},{"src":"img/19.jpg","category":"lainnya","title":""},{"src":"img/20.jpg","category":"lainnya","title":""},{"src":"img/21.jpg","category":"lainnya","title":""},{"src":"img/22.jpg","category":"lainnya","title":""},{"src":"img/23.jpg","category":"lainnya","title":""},{"src":"img/24.jpg","category":"lainnya","title":""}];</script>
+    <!-- GENERATED:GALLERY_DATA_END -->
 
     <!-- Swiper JS -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
@@ -414,91 +581,219 @@
         }
 
         let lastFocusedElement = null;
+        let modalIndex = -1;
+        let galleryItems = [];
 
-        function openModal(src) {
-            const modal = document.getElementById('imageModal');
-            const modalImg = document.getElementById('modalImage');
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const modalCaption = document.getElementById('modalCaption');
+        const modalPrev = document.getElementById('modalPrev');
+        const modalNext = document.getElementById('modalNext');
+
+        function updateModalContent() {
+            const item = galleryItems[modalIndex];
+            if (!item) return;
+            modalImg.src = item.src;
+            modalImg.alt = item.title || 'Portofolio Bagus Abadi Las';
+            const label = CATEGORY_LABELS[item.category] || 'Lainnya';
+            modalCaption.textContent = item.title ? `${item.title} — ${label}` : label;
+            const multi = galleryItems.length > 1;
+            modalPrev.classList.toggle('hidden', !multi);
+            modalNext.classList.toggle('hidden', !multi);
+        }
+
+        function openModal(index) {
             lastFocusedElement = document.activeElement;
-            modalImg.src = src;
+            modalIndex = index;
+            updateModalContent();
             modal.classList.remove('hidden');
             document.body.style.overflow = 'hidden'; // Mencegah scroll pada body saat modal terbuka
             modal.querySelector('button').focus();
         }
 
         function closeModal() {
-            const modal = document.getElementById('imageModal');
             modal.classList.add('hidden');
             document.body.style.overflow = 'auto'; // Mengembalikan scroll
             if (lastFocusedElement) lastFocusedElement.focus();
         }
 
-        // Tutup modal dengan tombol Escape
+        function modalNav(dir) {
+            if (galleryItems.length < 2) return;
+            modalIndex = (modalIndex + dir + galleryItems.length) % galleryItems.length;
+            updateModalContent();
+        }
+
+        // Keyboard: Escape menutup, ArrowLeft/Right navigasi foto
         document.addEventListener('keydown', (e) => {
+            const modalOpen = !modal.classList.contains('hidden');
             if (e.key === 'Escape') {
-                const modal = document.getElementById('imageModal');
-                if (!modal.classList.contains('hidden')) closeModal();
+                if (modalOpen) closeModal();
                 else if (!menu.classList.contains('hidden')) setMobileMenu(false);
+            } else if (modalOpen && e.key === 'ArrowLeft') {
+                modalNav(-1);
+            } else if (modalOpen && e.key === 'ArrowRight') {
+                modalNav(1);
             }
         });
 
         // --- Dynamic Gallery ---
-        // Cukup ubah angka ini sesuai jumlah gambar yang ada di folder /img
-        const totalImages = 24;
-        const galleryContainer = document.querySelector('#galeri .swiper-wrapper');
+        const CATEGORY_LABELS = {
+            kanopi: 'Kanopi',
+            pagar: 'Pagar',
+            railing: 'Railing',
+            balkon: 'Balkon',
+            plafon: 'Plafon PVC',
+            kitchen: 'Kitchen Set',
+            aktivitas: 'Aktivitas Bengkel',
+            lainnya: 'Lainnya',
+        };
 
-        // Buat array berisi nomor urut gambar (contoh: [1, 2, ..., 24])
-        let imageNumbers = Array.from({ length: totalImages }, (_, i) => i + 1);
+        const CATEGORY_FILTERS = [
+            { key: 'all', label: 'Semua', match: null },
+            { key: 'kanopi', label: 'Kanopi', match: ['kanopi'] },
+            { key: 'pagar', label: 'Pagar', match: ['pagar'] },
+            { key: 'railing-balkon', label: 'Railing & Balkon', match: ['railing', 'balkon'] },
+            { key: 'lainnya', label: 'Lainnya', match: ['plafon', 'kitchen', 'aktivitas', 'lainnya'] },
+        ];
 
-        // Acak urutan array agar gambar tampil random
-        for (let i = imageNumbers.length - 1; i > 0; i--) {
+        const galleryData = Array.isArray(window.GALLERY_DATA) ? [...window.GALLERY_DATA] : [];
+
+        // Acak urutan gambar agar tampil random
+        for (let i = galleryData.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
-            [imageNumbers[i], imageNumbers[j]] = [imageNumbers[j], imageNumbers[i]];
+            [galleryData[i], galleryData[j]] = [galleryData[j], galleryData[i]];
         }
 
-        // Buat HTML untuk setiap slide dan masukkan ke dalam container
-        let slidesHTML = '';
-        if (galleryContainer) {
-            imageNumbers.forEach(num => {
-                const imagePath = `img/${num}.jpg`;
-                slidesHTML += `
+        const galleryWrapper = document.querySelector('#galeri .swiper-wrapper');
+        const filtersContainer = document.getElementById('gallery-filters');
+        let activeFilter = 'all';
+        let swiper = null;
+
+        const filterBtnClass = (active) =>
+            'px-5 py-2 rounded-full text-sm font-semibold border transition duration-300 ' +
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 ' +
+            (active
+                ? 'bg-orange-600 text-white border-orange-600 shadow-md shadow-orange-600/30'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-orange-400 hover:text-orange-600');
+
+        function itemsForFilter(key) {
+            const filter = CATEGORY_FILTERS.find(f => f.key === key);
+            if (!filter || !filter.match) return galleryData;
+            return galleryData.filter(item => filter.match.includes(item.category));
+        }
+
+        function renderFilterButtons() {
+            if (!filtersContainer) return;
+            filtersContainer.innerHTML = '';
+            CATEGORY_FILTERS.forEach(filter => {
+                // Sembunyikan filter yang tidak memiliki gambar
+                if (filter.key !== 'all' && itemsForFilter(filter.key).length === 0) return;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = filterBtnClass(filter.key === activeFilter);
+                btn.dataset.filter = filter.key;
+                btn.setAttribute('aria-pressed', String(filter.key === activeFilter));
+                btn.textContent = filter.label;
+                btn.addEventListener('click', () => renderGallery(filter.key));
+                filtersContainer.appendChild(btn);
+            });
+        }
+
+        function renderGallery(key) {
+            activeFilter = key;
+            galleryItems = itemsForFilter(key);
+            renderFilterButtons();
+
+            if (!galleryWrapper) return;
+            galleryWrapper.innerHTML = galleryItems.map((item, i) => {
+                const label = CATEGORY_LABELS[item.category] || 'Lainnya';
+                const alt = item.title || `Galeri ${label} Bagus Abadi Las`;
+                return `
                     <div class="swiper-slide">
-                        <div class="overflow-hidden rounded-2xl shadow-lg h-64 group relative cursor-pointer" onclick="openModal('${imagePath}')">
-                            <img src="${imagePath}" alt="Galeri Bagus Abadi Las ${num}" loading="lazy" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                        <div class="overflow-hidden rounded-2xl shadow-lg h-64 group relative cursor-pointer" onclick="openModal(${i})">
+                            <img src="${item.src}" alt="${alt}" loading="lazy" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
                             <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                                 <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
                             </div>
                         </div>
                     </div>
                 `;
+            }).join('');
+
+            if (swiper) {
+                swiper.destroy(true, true);
+                swiper = null;
+            }
+            swiper = new Swiper(".mySwiper", {
+                slidesPerView: 1,
+                spaceBetween: 20,
+                loop: galleryItems.length > 4,
+                autoplay: {
+                    delay: 2500,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+                breakpoints: {
+                    640: {
+                        slidesPerView: 2,
+                        spaceBetween: 20,
+                    },
+                    1024: {
+                        slidesPerView: 4,
+                        spaceBetween: 30,
+                    },
+                },
             });
-            galleryContainer.innerHTML = slidesHTML;
         }
+
+        renderGallery('all');
         // --- End of Dynamic Gallery ---
 
-        // Initialize Swiper
-        var swiper = new Swiper(".mySwiper", {
-            slidesPerView: 1,
-            spaceBetween: 20,
-            loop: true,
-            autoplay: {
-                delay: 2500,
-                disableOnInteraction: false,
-            },
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-            },
-            breakpoints: {
-                640: {
-                    slidesPerView: 2,
-                    spaceBetween: 20,
-                },
-                1024: {
-                    slidesPerView: 4,
-                    spaceBetween: 30,
-                },
-            },
+        // --- Form konsultasi WhatsApp ---
+        const consultForm = document.getElementById('consultation-form');
+        if (consultForm) {
+            consultForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const fd = new FormData(consultForm);
+                const lines = [
+                    'Halo Bagus Abadi Las! Saya ingin konsultasi & estimasi:',
+                    `• Jenis pekerjaan: ${fd.get('jenis') || '-'}`,
+                ];
+                const ukuran = (fd.get('ukuran') || '').trim();
+                const material = fd.get('material');
+                const lokasi = (fd.get('lokasi') || '').trim();
+                if (ukuran) lines.push(`• Estimasi ukuran/panjang: ${ukuran}`);
+                if (material) lines.push(`• Material/rangka: ${material}`);
+                lines.push(`• Lokasi proyek: ${lokasi || '-'}`);
+                lines.push('', 'Mohon info estimasi biayanya. Terima kasih!');
+
+                window.open(
+                    `https://wa.me/6281387680776?text=${encodeURIComponent(lines.join('\n'))}`,
+                    '_blank',
+                    'noopener'
+                );
+
+                const status = document.getElementById('form-status');
+                status.textContent = 'Pesan konsultasi dibuka di WhatsApp. Sampai jumpa!';
+                status.classList.remove('hidden');
+            });
+        }
+        // --- End of Form konsultasi ---
+
+        // --- FAQ Accordion ---
+        document.querySelectorAll('.faq-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const expanded = btn.getAttribute('aria-expanded') === 'true';
+                btn.setAttribute('aria-expanded', String(!expanded));
+                const panel = document.getElementById(btn.getAttribute('aria-controls'));
+                panel.classList.toggle('hidden', expanded);
+                btn.querySelector('i').classList.toggle('rotate-180', !expanded);
+            });
         });
+        // --- End of FAQ ---
     </script>
 
 </body>

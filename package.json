@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "Company profile website for Bagus Abadi Las",
   "scripts": {
+    "build": "npm run build:css && node scripts/generate-gallery.mjs",
     "build:css": "tailwindcss -i src/input.css -o css/styles.css --minify",
     "watch:css": "tailwindcss -i src/input.css -o css/styles.css --watch"
   },

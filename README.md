@@ -17,7 +17,9 @@ Website profil perusahaan (Company Profile) untuk **Bagus Abadi Las**, sebuah be
 
 *   **🏠 Beranda Menarik**: Hero section dengan deskripsi singkat dan tombol ajakan bertindak (CTA).
 *   **🛠️ Daftar Layanan**: Informasi detail mengenai layanan pembuatan Kanopi, Pagar, Pintu Besi, Teralis, dan Railing.
-*   **🖼️ Galeri Pekerjaan**: Menampilkan foto-foto hasil pengerjaan yang terintegrasi dengan sumber gambar Google Maps.
+*   **🖼️ Galeri Pekerjaan**: Portofolio foto dengan filter kategori (Kanopi, Pagar, Railing & Balkon, Lainnya), lightbox modal dengan navigasi panah/keyboard dan caption, serta integrasi sumber gambar Google Maps.
+*   **🧮 Form Konsultasi**: Estimasi cepat via WhatsApp — pilih jenis pekerjaan, ukuran, material, dan lokasi proyek.
+*   **❓ FAQ**: Accordion pertanyaan umum yang aksesibel (survei, estimasi waktu, material, pemesanan & garansi).
 *   **📱 Desain Responsif**: Tampilan optimal di berbagai perangkat (desktop & mobile) menggunakan Tailwind CSS.
 *   **🔗 Integrasi Langsung**: Tombol yang terhubung ke WhatsApp untuk pemesanan dan Google Maps untuk navigasi lokasi.
 
@@ -29,16 +31,32 @@ Website profil perusahaan (Company Profile) untuk **Bagus Abadi Las**, sebuah be
 *   **Google Fonts**: Tipografi elegan dengan font "Poppins".
 *   **Swiper.js**: Galeri portofolio yang interaktif.
 
-## 🛠️ Build CSS
+## 🛠️ Build
 
-CSS Tailwind di-build statis ke `css/styles.css`. Setelah mengubah class di `index.html`, jalankan:
+CSS Tailwind di-build statis ke `css/styles.css`, dan daftar gambar galeri di-generate otomatis dari folder `img/` ke `index.html`. Setelah mengubah class di `index.html` atau menambah/mengurangi gambar, jalankan:
 
 ```bash
 npm install
-npm run build:css
+npm run build
 ```
 
-Atau `npm run watch:css` untuk rebuild otomatis saat development.
+`npm run build` menjalankan `build:css` (Tailwind) dan `generate-gallery` (script). Untuk development, `npm run watch:css` me-rebuild CSS secara otomatis saat file berubah.
+
+### Kategori & caption galeri
+
+Script `scripts/generate-gallery.mjs` membaca semua gambar di `img/` dan menyuntikkan `window.GALLERY_DATA` ke `index.html` (di antara marker `GENERATED:GALLERY_DATA`). Kategori tiap foto ditentukan dari:
+
+1. **`src/gallery.json`** — manifest opsional, format:
+   ```json
+   {
+       "1.jpg": { "category": "kanopi", "title": "Kanopi minimalis selesai" }
+   }
+   ```
+   `category` yang valid: `kanopi`, `pagar`, `railing`, `balkon`, `plafon`, `kitchen`, `aktivitas`, `lainnya`. `title` opsional — dipakai sebagai caption di lightbox.
+2. **Prefix nama file** — mis. `kanopi-1.jpg`, `pagar-2.jpg` otomatis masuk kategori terkait.
+3. **Default** — `lainnya` jika tidak ada yang cocok.
+
+Filter kategori yang kosong otomatis disembunyikan dari UI.
 
 ## 🚀 Cara Menjalankan
 
