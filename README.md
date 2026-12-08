@@ -5,10 +5,7 @@
 
 Website profil perusahaan (Company Profile) untuk **Bagus Abadi Las**, sebuah bengkel las profesional yang berlokasi di Citeureup, Bogor. Website ini dirancang untuk menampilkan portofolio, layanan, dan informasi kontak secara modern dan mudah diakses oleh calon pelanggan.
 
-<!-- 
-Ganti `your-website.com` dengan link deploy website Anda.
--->
-**➡️ Live Demo**
+**➡️ [Live Demo](https://bal-dusky.vercel.app/)**
 
 ## 📸 Tampilan
 
@@ -27,9 +24,21 @@ Ganti `your-website.com` dengan link deploy website Anda.
 ## 🛠️ Teknologi yang Digunakan
 
 *   **HTML5**: Struktur dasar website.
-*   **Tailwind CSS**: Framework CSS untuk desain yang cepat dan responsif (via CDN).
+*   **Tailwind CSS**: Framework CSS untuk desain yang cepat dan responsif (di-build statis via `@tailwindcss/cli`).
 *   **Font Awesome**: Ikon-ikon modern.
 *   **Google Fonts**: Tipografi elegan dengan font "Poppins".
+*   **Swiper.js**: Galeri portofolio yang interaktif.
+
+## 🛠️ Build CSS
+
+CSS Tailwind di-build statis ke `css/styles.css`. Setelah mengubah class di `index.html`, jalankan:
+
+```bash
+npm install
+npm run build:css
+```
+
+Atau `npm run watch:css` untuk rebuild otomatis saat development.
 
 ## 🚀 Cara Menjalankan
 
