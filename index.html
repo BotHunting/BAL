@@ -303,10 +303,6 @@
                     <p class="mt-4 text-gray-600">Dokumentasi aktivitas bengkel dan hasil pengerjaan kami.</p>
                 </div>
 
-                <!-- Filter kategori galeri (dirender oleh JavaScript) -->
-                <div id="gallery-filters" class="flex flex-wrap justify-center gap-3 mb-10" role="group"
-                    aria-label="Filter kategori galeri"></div>
-
                 <!-- Galeri carousel & grid (dirender oleh JavaScript) -->
                 <div class="gallery-stage" id="gallery-stage">
                     <div class="gallery-viewport" id="gallery-viewport">
@@ -578,9 +574,7 @@
         </button>
     </div>
 
-    <!-- GENERATED:GALLERY_DATA_START -->
-    <script>window.GALLERY_DATA = [{"src":"img/1.jpg","category":"lainnya","title":""},{"src":"img/2.jpg","category":"lainnya","title":""},{"src":"img/3.jpg","category":"lainnya","title":""},{"src":"img/4.jpg","category":"lainnya","title":""},{"src":"img/5.jpg","category":"lainnya","title":""},{"src":"img/6.jpg","category":"lainnya","title":""},{"src":"img/7.jpg","category":"lainnya","title":""},{"src":"img/8.jpg","category":"lainnya","title":""},{"src":"img/9.jpg","category":"lainnya","title":""},{"src":"img/10.jpg","category":"lainnya","title":""},{"src":"img/11.jpg","category":"lainnya","title":""},{"src":"img/12.jpg","category":"lainnya","title":""},{"src":"img/13.jpg","category":"lainnya","title":""},{"src":"img/14.jpg","category":"lainnya","title":""},{"src":"img/15.jpg","category":"lainnya","title":""},{"src":"img/16.jpg","category":"lainnya","title":""},{"src":"img/17.jpg","category":"lainnya","title":""},{"src":"img/18.jpg","category":"lainnya","title":""},{"src":"img/19.jpg","category":"lainnya","title":""},{"src":"img/20.jpg","category":"lainnya","title":""},{"src":"img/21.jpg","category":"lainnya","title":""},{"src":"img/22.jpg","category":"lainnya","title":""},{"src":"img/23.jpg","category":"lainnya","title":""},{"src":"img/24.jpg","category":"lainnya","title":""}];</script>
-    <!-- GENERATED:GALLERY_DATA_END -->
+    <!-- GALLERY_DATA tidak lagi dipakai — foto galeri di-auto-load dari img/1.jpg, img/2.jpg, dst. -->
 
     <script>
         // Mobile Menu Toggle
@@ -680,38 +674,14 @@
             }
         });
 
-        // --- Dynamic Gallery ---
+        // --- Dynamic Gallery: auto-load img/1.jpg, img/2.jpg, ... sampai file tidak ditemukan ---
         const CATEGORY_LABELS = {
-            kanopi: 'Kanopi',
-            pagar: 'Pagar',
-            railing: 'Railing',
-            balkon: 'Balkon',
-            plafon: 'Plafon PVC',
-            kitchen: 'Kitchen Set',
-            aktivitas: 'Aktivitas Bengkel',
             lainnya: 'Lainnya',
         };
-
-        const CATEGORY_FILTERS = [
-            { key: 'all', label: 'Semua', match: null },
-            { key: 'kanopi', label: 'Kanopi', match: ['kanopi'] },
-            { key: 'pagar', label: 'Pagar', match: ['pagar'] },
-            { key: 'railing-balkon', label: 'Railing & Balkon', match: ['railing', 'balkon'] },
-            { key: 'lainnya', label: 'Lainnya', match: ['plafon', 'kitchen', 'aktivitas', 'lainnya'] },
-        ];
 
         const escapeHtml = (s) => String(s).replace(/[&<>"']/g,
             c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-        const galleryData = Array.isArray(window.GALLERY_DATA) ? [...window.GALLERY_DATA] : [];
-
-        // Acak urutan gambar agar tampil random
-        for (let i = galleryData.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [galleryData[i], galleryData[j]] = [galleryData[j], galleryData[i]];
-        }
-
-        const galleryStage = document.getElementById('gallery-stage');
         const galleryViewport = document.getElementById('gallery-viewport');
         const galleryTrack = document.getElementById('gallery-track');
         const galleryGrid = document.getElementById('gallery-grid');
@@ -720,22 +690,7 @@
         const galleryMoreWrap = document.getElementById('gallery-more-wrap');
         const galleryMoreBtn = document.getElementById('gallery-more-btn');
         const galleryMoreLabel = document.getElementById('gallery-more-label');
-        const filtersContainer = document.getElementById('gallery-filters');
-        let activeFilter = 'all';
         let viewMode = 'carousel'; // 'carousel' | 'grid'
-
-        const filterBtnClass = (active) =>
-            'px-5 py-2 rounded-full text-sm font-semibold border transition duration-300 ' +
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 ' +
-            (active
-                ? 'bg-orange-600 text-white border-orange-600 shadow-md shadow-orange-600/30'
-                : 'bg-white text-slate-700 border-slate-200 hover:border-orange-400 hover:text-orange-600');
-
-        function itemsForFilter(key) {
-            const filter = CATEGORY_FILTERS.find(f => f.key === key);
-            if (!filter || !filter.match) return galleryData;
-            return galleryData.filter(item => filter.match.includes(item.category));
-        }
 
         function cardHtml(item, i) {
             const label = CATEGORY_LABELS[item.category] || 'Lainnya';
@@ -763,7 +718,10 @@
         function renderCarousel() {
             const n = galleryItems.length;
             visibleItems = galleryItems;
-            if (!n) { galleryTrack.innerHTML = ''; return; }
+            if (!n) {
+                galleryTrack.innerHTML = '<p class="gallery-loading">Belum ada foto galeri.</p>';
+                return;
+            }
             const set = galleryItems.map((item, i) => cardHtml(item, i)).join('');
             galleryTrack.innerHTML = set + set + set;
             // Posisi di tengah agar loop mulus ke dua arah
@@ -824,7 +782,6 @@
         });
 
         function renderView() {
-            renderFilterButtons();
             const isCarousel = viewMode === 'carousel';
             galleryViewport.classList.toggle('hidden', !isCarousel);
             galleryGrid.classList.toggle('hidden', isCarousel);
@@ -839,11 +796,23 @@
                 : 'Kembali ke slider';
         }
 
-        function renderGallery(key) {
-            activeFilter = key;
-            galleryItems = itemsForFilter(key);
-            viewMode = 'carousel';
-            renderView();
+        // Probe img/1.jpg, img/2.jpg, ... secara berurutan; berhenti saat file tidak ditemukan
+        function loadGallery() {
+            galleryTrack.innerHTML = '<p class="gallery-loading">Memuat galeri…</p>';
+            let i = 1;
+            const probe = () => {
+                const img = new Image();
+                img.onload = () => {
+                    galleryItems.push({ src: `img/${i}.jpg`, category: 'lainnya', title: '' });
+                    i += 1;
+                    probe();
+                };
+                img.onerror = () => {
+                    renderView();
+                };
+                img.src = `img/${i}.jpg`;
+            };
+            probe();
         }
 
         galleryMoreBtn.addEventListener('click', () => {
@@ -851,7 +820,7 @@
             renderView();
         });
 
-        renderGallery('all');
+        loadGallery();
         // --- End of Dynamic Gallery ---
 
         // --- Form konsultasi WhatsApp ---

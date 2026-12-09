@@ -222,3 +222,11 @@
 @media (max-width: 639px) {
     .gallery-nav { width: 2.25rem; height: 2.25rem; font-size: .85rem; }
 }
+
+.gallery-loading {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: #64748b;
+    font-size: .95rem;
+    width: 100%;
+}
