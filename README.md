@@ -26,37 +26,34 @@ Website profil perusahaan (Company Profile) untuk **Bagus Abadi Las**, sebuah be
 ## 🛠️ Teknologi yang Digunakan
 
 *   **HTML5**: Struktur dasar website.
-*   **Tailwind CSS**: Framework CSS untuk desain yang cepat dan responsif (di-build statis via `@tailwindcss/cli`).
+*   **Tailwind CSS**: Framework CSS untuk desain yang cepat dan responsif (CSS sudah di-build statis ke `css/styles.css`).
 *   **Font Awesome**: Ikon-ikon modern.
 *   **Google Fonts**: Tipografi elegan dengan font "Poppins".
 *   **Swiper.js**: Galeri portofolio yang interaktif.
 
-## 🛠️ Build
+## 📂 Struktur Proyek
 
-CSS Tailwind di-build statis ke `css/styles.css`, dan daftar gambar galeri di-generate otomatis dari folder `img/` ke `index.html`. Setelah mengubah class di `index.html` atau menambah/mengurangi gambar, jalankan:
+Proyek ini **fully static** — tidak ada proses build atau dependency Node.js. Cukup edit file HTML/CSS langsung.
 
-```bash
-npm install
-npm run build
 ```
-
-`npm run build` menjalankan `build:css` (Tailwind) dan `generate-gallery` (script). Untuk development, `npm run watch:css` me-rebuild CSS secara otomatis saat file berubah.
+├── index.html      # Seluruh konten & logika situs (single page)
+├── css/styles.css  # CSS Tailwind hasil build (sudah jadi, tidak perlu diubah)
+├── img/            # Foto galeri (1.jpg s/d 24.jpg)
+├── bal.webp        # Foto hero & Open Graph image
+├── vercel.json     # Konfigurasi deploy Vercel (headers & cache)
+├── robots.txt      # Instruksi crawler untuk mesin pencari
+└── sitemap.xml     # Peta situs untuk SEO
+```
 
 ### Kategori & caption galeri
 
-Script `scripts/generate-gallery.mjs` membaca semua gambar di `img/` dan menyuntikkan `window.GALLERY_DATA` ke `index.html` (di antara marker `GENERATED:GALLERY_DATA`). Kategori tiap foto ditentukan dari:
+Daftar gambar galeri didefinisikan langsung di `index.html` pada `window.GALLERY_DATA` (di antara marker `GENERATED:GALLERY_DATA`). Setiap item berformat:
 
-1. **`src/gallery.json`** — manifest opsional, format:
-   ```json
-   {
-       "1.jpg": { "category": "kanopi", "title": "Kanopi minimalis selesai" }
-   }
-   ```
-   `category` yang valid: `kanopi`, `pagar`, `railing`, `balkon`, `plafon`, `kitchen`, `aktivitas`, `lainnya`. `title` opsional — dipakai sebagai caption di lightbox.
-2. **Prefix nama file** — mis. `kanopi-1.jpg`, `pagar-2.jpg` otomatis masuk kategori terkait.
-3. **Default** — `lainnya` jika tidak ada yang cocok.
+```json
+{ "src": "img/1.jpg", "category": "kanopi", "title": "Kanopi minimalis selesai" }
+```
 
-Filter kategori yang kosong otomatis disembunyikan dari UI.
+`category` yang valid: `kanopi`, `pagar`, `railing`, `balkon`, `plafon`, `kitchen`, `aktivitas`, `lainnya`. `title` opsional — dipakai sebagai caption di lightbox. Filter kategori yang kosong otomatis disembunyikan dari UI.
 
 ## 🚀 Cara Menjalankan
 

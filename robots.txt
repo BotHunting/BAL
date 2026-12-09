@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bal-dusky.vercel.app/sitemap.xml
