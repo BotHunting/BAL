@@ -307,12 +307,25 @@
                 <div id="gallery-filters" class="flex flex-wrap justify-center gap-3 mb-10" role="group"
                     aria-label="Filter kategori galeri"></div>
 
-                <!-- Galeri grid (dirender oleh JavaScript) -->
-                <div id="gallery-grid" class="gallery-grid"></div>
+                <!-- Galeri carousel & grid (dirender oleh JavaScript) -->
+                <div class="gallery-stage" id="gallery-stage">
+                    <div class="gallery-viewport" id="gallery-viewport">
+                        <div class="gallery-track" id="gallery-track"></div>
+                    </div>
+                    <div id="gallery-grid" class="gallery-grid hidden"></div>
+                    <button type="button" id="gallery-prev" class="gallery-nav gallery-nav-prev"
+                        aria-label="Geser ke foto sebelumnya">
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" id="gallery-next" class="gallery-nav gallery-nav-next"
+                        aria-label="Geser ke foto berikutnya">
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
                 <div id="gallery-more-wrap" class="gallery-more-wrap hidden">
                     <button type="button" id="gallery-more-btn" class="gallery-more-btn">
-                        <span id="gallery-more-label">Lihat semua foto</span>
-                        <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                        <span id="gallery-more-label"></span>
+                        <i class="fa-solid fa-table-cells" aria-hidden="true"></i>
                     </button>
                 </div>
                 <div class="mt-12 text-center">
@@ -698,14 +711,18 @@
             [galleryData[i], galleryData[j]] = [galleryData[j], galleryData[i]];
         }
 
+        const galleryStage = document.getElementById('gallery-stage');
+        const galleryViewport = document.getElementById('gallery-viewport');
+        const galleryTrack = document.getElementById('gallery-track');
         const galleryGrid = document.getElementById('gallery-grid');
+        const galleryPrevBtn = document.getElementById('gallery-prev');
+        const galleryNextBtn = document.getElementById('gallery-next');
         const galleryMoreWrap = document.getElementById('gallery-more-wrap');
         const galleryMoreBtn = document.getElementById('gallery-more-btn');
         const galleryMoreLabel = document.getElementById('gallery-more-label');
         const filtersContainer = document.getElementById('gallery-filters');
-        const FEATURED_COUNT = 8;
         let activeFilter = 'all';
-        let showAll = false;
+        let viewMode = 'carousel'; // 'carousel' | 'grid'
 
         const filterBtnClass = (active) =>
             'px-5 py-2 rounded-full text-sm font-semibold border transition duration-300 ' +
@@ -720,63 +737,118 @@
             return galleryData.filter(item => filter.match.includes(item.category));
         }
 
-        function renderFilterButtons() {
-            if (!filtersContainer) return;
-            filtersContainer.innerHTML = '';
-            CATEGORY_FILTERS.forEach(filter => {
-                // Sembunyikan filter yang tidak memiliki gambar
-                if (filter.key !== 'all' && itemsForFilter(filter.key).length === 0) return;
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = filterBtnClass(filter.key === activeFilter);
-                btn.dataset.filter = filter.key;
-                btn.setAttribute('aria-pressed', String(filter.key === activeFilter));
-                btn.textContent = filter.label;
-                btn.addEventListener('click', () => renderGallery(filter.key));
-                filtersContainer.appendChild(btn);
+        function cardHtml(item, i) {
+            const label = CATEGORY_LABELS[item.category] || 'Lainnya';
+            const alt = escapeHtml(item.title || `Galeri ${label} Bagus Abadi Las`);
+            const src = escapeHtml(item.src);
+            return `
+                <button type="button" class="gallery-item" onclick="openModal(${i})" aria-label="Perbesar foto: ${alt}">
+                    <img src="${src}" alt="${alt}" loading="lazy" decoding="async">
+                    <span class="gallery-overlay" aria-hidden="true">
+                        <span class="gallery-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </span>
+                    <span class="gallery-label">${label}</span>
+                </button>
+            `;
+        }
+
+        // --- Auto-scroll carousel (scrollLeft + rAF, loop mulus via konten 3x) ---
+        const AUTO_SPEED = 45; // px per detik
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let setWidth = 0;
+        let hoverPaused = false;
+        let touchPaused = false;
+        let lastTs = 0;
+
+        function renderCarousel() {
+            const n = galleryItems.length;
+            visibleItems = galleryItems;
+            if (!n) { galleryTrack.innerHTML = ''; return; }
+            const set = galleryItems.map((item, i) => cardHtml(item, i)).join('');
+            galleryTrack.innerHTML = set + set + set;
+            // Posisi di tengah agar loop mulus ke dua arah
+            requestAnimationFrame(() => {
+                setWidth = galleryTrack.scrollWidth / 3;
+                galleryViewport.scrollLeft = setWidth;
             });
+        }
+
+        function renderGridView() {
+            visibleItems = galleryItems;
+            galleryGrid.innerHTML = galleryItems.map((item, i) => cardHtml(item, i)).join('');
+        }
+
+        function modalOpen() {
+            return !modal.classList.contains('hidden');
+        }
+
+        function tick(ts) {
+            if (!lastTs) lastTs = ts;
+            const dt = Math.min((ts - lastTs) / 1000, 0.1);
+            lastTs = ts;
+            const canAuto = viewMode === 'carousel' && !hoverPaused && !touchPaused &&
+                !reduceMotion && !modalOpen() && setWidth > 0;
+            if (canAuto) {
+                galleryViewport.scrollLeft += AUTO_SPEED * dt;
+                if (galleryViewport.scrollLeft >= setWidth * 2) {
+                    galleryViewport.scrollLeft -= setWidth;
+                }
+            }
+            requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+
+        // Pause on hover
+        galleryViewport.addEventListener('mouseenter', () => { hoverPaused = true; });
+        galleryViewport.addEventListener('mouseleave', () => { hoverPaused = false; });
+        // Pause saat disentuh (mobile), resume beberapa saat setelah dilepas
+        galleryViewport.addEventListener('touchstart', () => { touchPaused = true; }, { passive: true });
+        ['touchend', 'touchcancel'].forEach(ev =>
+            galleryViewport.addEventListener(ev, () => {
+                setTimeout(() => { touchPaused = false; }, 1200);
+            }, { passive: true })
+        );
+
+        function carouselStep() {
+            const first = galleryTrack.querySelector('.gallery-item');
+            if (!first) return 300;
+            const gap = parseFloat(getComputedStyle(galleryTrack).gap) || 16;
+            return first.offsetWidth + gap;
+        }
+
+        galleryPrevBtn.addEventListener('click', () => {
+            galleryViewport.scrollBy({ left: -carouselStep(), behavior: 'smooth' });
+        });
+        galleryNextBtn.addEventListener('click', () => {
+            galleryViewport.scrollBy({ left: carouselStep(), behavior: 'smooth' });
+        });
+
+        function renderView() {
+            renderFilterButtons();
+            const isCarousel = viewMode === 'carousel';
+            galleryViewport.classList.toggle('hidden', !isCarousel);
+            galleryGrid.classList.toggle('hidden', isCarousel);
+            galleryPrevBtn.classList.toggle('hidden', !isCarousel);
+            galleryNextBtn.classList.toggle('hidden', !isCarousel);
+            if (isCarousel) renderCarousel(); else renderGridView();
+
+            const n = galleryItems.length;
+            galleryMoreWrap.classList.toggle('hidden', n <= 4);
+            galleryMoreLabel.textContent = isCarousel
+                ? `Lihat semua ${n} foto`
+                : 'Kembali ke slider';
         }
 
         function renderGallery(key) {
             activeFilter = key;
             galleryItems = itemsForFilter(key);
-            showAll = false;
-            renderFilterButtons();
-            renderGrid();
-        }
-
-        function renderGrid() {
-            if (!galleryGrid) return;
-            const visible = showAll ? galleryItems : galleryItems.slice(0, FEATURED_COUNT);
-            visibleItems = visible;
-            galleryGrid.innerHTML = visible.map((item, i) => {
-                const label = CATEGORY_LABELS[item.category] || 'Lainnya';
-                const alt = escapeHtml(item.title || `Galeri ${label} Bagus Abadi Las`);
-                const src = escapeHtml(item.src);
-                return `
-                    <button type="button" class="gallery-item" onclick="openModal(${i})" aria-label="Perbesar foto: ${alt}">
-                        <img src="${src}" alt="${alt}" loading="lazy" decoding="async">
-                        <span class="gallery-overlay" aria-hidden="true">
-                            <span class="gallery-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-                        </span>
-                        <span class="gallery-label">${label}</span>
-                    </button>
-                `;
-            }).join('');
-
-            const hidden = galleryItems.length - visible.length;
-            galleryMoreWrap.classList.toggle('hidden', hidden <= 0);
-            galleryMoreLabel.textContent = showAll
-                ? 'Tutup tampilan'
-                : `Lihat semua ${galleryItems.length} foto`;
+            viewMode = 'carousel';
+            renderView();
         }
 
         galleryMoreBtn.addEventListener('click', () => {
-            showAll = !showAll;
-            renderGrid();
-            if (!showAll) {
-                galleryGrid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
+            viewMode = viewMode === 'carousel' ? 'grid' : 'carousel';
+            renderView();
         });
 
         renderGallery('all');
