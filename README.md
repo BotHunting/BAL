@@ -17,7 +17,7 @@ Website profil perusahaan (Company Profile) untuk **Bagus Abadi Las**, sebuah be
 
 *   **🏠 Beranda Menarik**: Hero section dengan deskripsi singkat dan tombol ajakan bertindak (CTA).
 *   **🛠️ Daftar Layanan**: Informasi detail mengenai layanan pembuatan Kanopi, Pagar, Pintu Besi, Teralis, dan Railing.
-*   **🖼️ Galeri Pekerjaan**: Portofolio foto dengan filter kategori (Kanopi, Pagar, Railing & Balkon, Lainnya), lightbox modal dengan navigasi panah/keyboard dan caption, serta integrasi sumber gambar Google Maps.
+*   **🖼️ Galeri Pekerjaan**: Grid responsif dengan filter kategori (Kanopi, Pagar, Railing & Balkon, Lainnya), lightbox modal dengan navigasi panah/keyboard dan caption, serta tautan ke galeri Google Maps.
 *   **🧮 Form Konsultasi**: Estimasi cepat via WhatsApp — pilih jenis pekerjaan, ukuran, material, dan lokasi proyek.
 *   **❓ FAQ**: Accordion pertanyaan umum yang aksesibel (survei, estimasi waktu, material, pemesanan & garansi).
 *   **📱 Desain Responsif**: Tampilan optimal di berbagai perangkat (desktop & mobile) menggunakan Tailwind CSS.
@@ -29,7 +29,7 @@ Website profil perusahaan (Company Profile) untuk **Bagus Abadi Las**, sebuah be
 *   **Tailwind CSS**: Framework CSS untuk desain yang cepat dan responsif (CSS sudah di-build statis ke `css/styles.css`).
 *   **Font Awesome**: Ikon-ikon modern.
 *   **Google Fonts**: Tipografi elegan dengan font "Poppins".
-*   **Swiper.js**: Galeri portofolio yang interaktif.
+*   **Vanilla JS**: Galeri grid interaktif dengan filter kategori & lightbox modal (tanpa framework).
 
 ## 📂 Struktur Proyek
 

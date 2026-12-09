@@ -23,8 +23,8 @@
     <meta property="og:description"
         content="Spesialis kanopi, pagar, dan konstruksi besi di wilayah Bogor. Konsultasi gratis sekarang!">
     <meta property="og:image" content="https://bal-dusky.vercel.app/bal.webp">
-    <meta property="og:image:width" content="704">
-    <meta property="og:image:height" content="384">
+    <meta property="og:image:width" content="344">
+    <meta property="og:image:height" content="167">
     <meta property="og:image:alt" content="Bagus Abadi Las - Bengkel Las Citeureup Bogor">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
@@ -98,8 +98,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
             rel="stylesheet">
     </noscript>
-    <!-- Swiper CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Font Awesome & Google Fonts dimuat async; CSS custom ada di css/styles.css -->
 </head>
 
 <body class="bg-gray-50 text-gray-800 antialiased">
@@ -116,7 +115,7 @@
                     <span class="font-bold text-2xl tracking-wider">BAGUS ABADI <span
                             class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">LAS</span></span>
                 </div>
-                <div class="hidden md:flex space-x-5 lg:space-x-7">
+                <div class="nav-links">
                     <a href="#beranda"
                         class="text-sm font-medium hover:text-orange-400 transition relative group">Beranda<span
                             class="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full"></span></a>
@@ -215,13 +214,11 @@
                     </div>
                 </div>
                 <div class="md:w-1/2 flex justify-center">
-                    <div class="relative">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-r from-orange-500 to-red-500 rounded-2xl blur-lg opacity-30 transform rotate-3">
-                        </div>
-                        <img src="bal.webp" alt="Bagus Abadi Las" fetchpriority="high" loading="eager" decoding="async" width="704"
-                            height="384"
-                            class="relative w-full max-w-md rounded-2xl shadow-2xl border border-white/10 hover:scale-[1.02] transition duration-500">
+                    <div class="hero-glass">
+                        <span class="hero-orb hero-orb-1" aria-hidden="true"></span>
+                        <span class="hero-orb hero-orb-2" aria-hidden="true"></span>
+                        <img src="bal.webp" alt="Logo Bagus Abadi Las" fetchpriority="high" loading="eager"
+                            decoding="async" width="344" height="167">
                     </div>
                 </div>
             </div>
@@ -310,12 +307,13 @@
                 <div id="gallery-filters" class="flex flex-wrap justify-center gap-3 mb-10" role="group"
                     aria-label="Filter kategori galeri"></div>
 
-                <!-- Swiper Container -->
-                <div class="swiper mySwiper pb-12 px-4">
-                    <div class="swiper-wrapper">
-                        <!-- Slides will be dynamically inserted here by JavaScript -->
-                    </div>
-                    <div class="swiper-pagination"></div>
+                <!-- Galeri grid (dirender oleh JavaScript) -->
+                <div id="gallery-grid" class="gallery-grid"></div>
+                <div id="gallery-more-wrap" class="gallery-more-wrap hidden">
+                    <button type="button" id="gallery-more-btn" class="gallery-more-btn">
+                        <span id="gallery-more-label">Lihat semua foto</span>
+                        <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                    </button>
                 </div>
                 <div class="mt-12 text-center">
                     <a href="https://maps.app.goo.gl/s7iX9pR545gTUsvm6" target="_blank" rel="noopener noreferrer"
@@ -397,11 +395,32 @@
                     <p class="mt-4 text-gray-600">Kami siap menyambut Anda di bengkel kami untuk diskusi dan konsultasi
                         langsung mengenai proyek Anda.</p>
                 </div>
-                <div class="rounded-2xl overflow-hidden shadow-2xl border border-gray-200">
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3964.172359808709!2d106.8939054!3d-6.4998519!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c1acfeed181b%3A0x94162a52ac93df0c!2sBagus%20Abadi%20Las!5e0!3m2!1sid!2sid!4v1771262936865!5m2!1sid!2sid"
-                        class="w-full" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade" title="Peta Lokasi Bagus Abadi Las"></iframe>
+                <div class="lokasi-grid">
+                    <div class="map-frame">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3964.172359808709!2d106.8939054!3d-6.4998519!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c1acfeed181b%3A0x94162a52ac93df0c!2sBagus%20Abadi%20Las!5e0!3m2!1sid!2sid!4v1771262936865!5m2!1sid!2sid"
+                            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                            title="Peta Lokasi Bagus Abadi Las" allowfullscreen></iframe>
+                    </div>
+                    <aside class="contact-card" aria-label="Informasi kontak Bagus Abadi Las">
+                        <h3><i class="fa-solid fa-fire-flame-curved text-orange-500 mr-2" aria-hidden="true"></i>Hubungi Kami</h3>
+                        <div class="cc-item">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <span>Jl. Kp. Bojong No.A78, RT.002/RW.004, Tarikolot, Kec. Citeureup, Kabupaten Bogor, Jawa Barat 16810</span>
+                        </div>
+                        <div class="cc-item">
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            <a href="https://wa.me/6281387680776" target="_blank" rel="noopener noreferrer" class="text-white hover:text-orange-400 transition">+62 813-8768-0776</a>
+                        </div>
+                        <div class="cc-item">
+                            <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                            <span>Buka setiap hari: 08.00 – 17.00</span>
+                        </div>
+                        <a href="https://wa.me/6281387680776?text=Halo%20Bagus%20Abadi%20Las,%20saya%20ingin%20bertanya%20tentang%20layanan%20Anda"
+                            target="_blank" rel="noopener noreferrer" class="cc-cta">
+                            <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i> Chat WhatsApp Sekarang
+                        </a>
+                    </aside>
                 </div>
             </div>
         </section>
@@ -550,9 +569,6 @@
     <script>window.GALLERY_DATA = [{"src":"img/1.jpg","category":"lainnya","title":""},{"src":"img/2.jpg","category":"lainnya","title":""},{"src":"img/3.jpg","category":"lainnya","title":""},{"src":"img/4.jpg","category":"lainnya","title":""},{"src":"img/5.jpg","category":"lainnya","title":""},{"src":"img/6.jpg","category":"lainnya","title":""},{"src":"img/7.jpg","category":"lainnya","title":""},{"src":"img/8.jpg","category":"lainnya","title":""},{"src":"img/9.jpg","category":"lainnya","title":""},{"src":"img/10.jpg","category":"lainnya","title":""},{"src":"img/11.jpg","category":"lainnya","title":""},{"src":"img/12.jpg","category":"lainnya","title":""},{"src":"img/13.jpg","category":"lainnya","title":""},{"src":"img/14.jpg","category":"lainnya","title":""},{"src":"img/15.jpg","category":"lainnya","title":""},{"src":"img/16.jpg","category":"lainnya","title":""},{"src":"img/17.jpg","category":"lainnya","title":""},{"src":"img/18.jpg","category":"lainnya","title":""},{"src":"img/19.jpg","category":"lainnya","title":""},{"src":"img/20.jpg","category":"lainnya","title":""},{"src":"img/21.jpg","category":"lainnya","title":""},{"src":"img/22.jpg","category":"lainnya","title":""},{"src":"img/23.jpg","category":"lainnya","title":""},{"src":"img/24.jpg","category":"lainnya","title":""}];</script>
     <!-- GENERATED:GALLERY_DATA_END -->
 
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
     <script>
         // Mobile Menu Toggle
         const btn = document.getElementById('mobile-menu-button');
@@ -584,6 +600,7 @@
         let lastFocusedElement = null;
         let modalIndex = -1;
         let galleryItems = [];
+        let visibleItems = [];
 
         const modal = document.getElementById('imageModal');
         const modalImg = document.getElementById('modalImage');
@@ -592,13 +609,13 @@
         const modalNext = document.getElementById('modalNext');
 
         function updateModalContent() {
-            const item = galleryItems[modalIndex];
+            const item = visibleItems[modalIndex];
             if (!item) return;
             modalImg.src = item.src;
             modalImg.alt = item.title || 'Portofolio Bagus Abadi Las';
             const label = CATEGORY_LABELS[item.category] || 'Lainnya';
             modalCaption.textContent = item.title ? `${item.title} — ${label}` : label;
-            const multi = galleryItems.length > 1;
+            const multi = visibleItems.length > 1;
             modalPrev.classList.toggle('hidden', !multi);
             modalNext.classList.toggle('hidden', !multi);
         }
@@ -619,8 +636,8 @@
         }
 
         function modalNav(dir) {
-            if (galleryItems.length < 2) return;
-            modalIndex = (modalIndex + dir + galleryItems.length) % galleryItems.length;
+            if (visibleItems.length < 2) return;
+            modalIndex = (modalIndex + dir + visibleItems.length) % visibleItems.length;
             updateModalContent();
         }
 
@@ -681,10 +698,14 @@
             [galleryData[i], galleryData[j]] = [galleryData[j], galleryData[i]];
         }
 
-        const galleryWrapper = document.querySelector('#galeri .swiper-wrapper');
+        const galleryGrid = document.getElementById('gallery-grid');
+        const galleryMoreWrap = document.getElementById('gallery-more-wrap');
+        const galleryMoreBtn = document.getElementById('gallery-more-btn');
+        const galleryMoreLabel = document.getElementById('gallery-more-label');
         const filtersContainer = document.getElementById('gallery-filters');
+        const FEATURED_COUNT = 8;
         let activeFilter = 'all';
-        let swiper = null;
+        let showAll = false;
 
         const filterBtnClass = (active) =>
             'px-5 py-2 rounded-full text-sm font-semibold border transition duration-300 ' +
@@ -719,53 +740,44 @@
         function renderGallery(key) {
             activeFilter = key;
             galleryItems = itemsForFilter(key);
+            showAll = false;
             renderFilterButtons();
+            renderGrid();
+        }
 
-            if (!galleryWrapper) return;
-            galleryWrapper.innerHTML = galleryItems.map((item, i) => {
+        function renderGrid() {
+            if (!galleryGrid) return;
+            const visible = showAll ? galleryItems : galleryItems.slice(0, FEATURED_COUNT);
+            visibleItems = visible;
+            galleryGrid.innerHTML = visible.map((item, i) => {
                 const label = CATEGORY_LABELS[item.category] || 'Lainnya';
                 const alt = escapeHtml(item.title || `Galeri ${label} Bagus Abadi Las`);
                 const src = escapeHtml(item.src);
                 return `
-                    <div class="swiper-slide">
-                        <button type="button" class="overflow-hidden rounded-2xl shadow-lg h-64 w-full group relative cursor-pointer block" onclick="openModal(${i})" aria-label="Perbesar foto: ${alt}">
-                            <img src="${src}" alt="${alt}" loading="lazy" decoding="async" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
-                            <span class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center" aria-hidden="true">
-                                <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
-                            </span>
-                        </button>
-                    </div>
+                    <button type="button" class="gallery-item" onclick="openModal(${i})" aria-label="Perbesar foto: ${alt}">
+                        <img src="${src}" alt="${alt}" loading="lazy" decoding="async">
+                        <span class="gallery-overlay" aria-hidden="true">
+                            <span class="gallery-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                        </span>
+                        <span class="gallery-label">${label}</span>
+                    </button>
                 `;
             }).join('');
 
-            if (swiper) {
-                swiper.destroy(true, true);
-                swiper = null;
-            }
-            swiper = new Swiper(".mySwiper", {
-                slidesPerView: 1,
-                spaceBetween: 20,
-                loop: galleryItems.length > 4,
-                autoplay: {
-                    delay: 2500,
-                    disableOnInteraction: false,
-                },
-                pagination: {
-                    el: ".swiper-pagination",
-                    clickable: true,
-                },
-                breakpoints: {
-                    640: {
-                        slidesPerView: 2,
-                        spaceBetween: 20,
-                    },
-                    1024: {
-                        slidesPerView: 4,
-                        spaceBetween: 30,
-                    },
-                },
-            });
+            const hidden = galleryItems.length - visible.length;
+            galleryMoreWrap.classList.toggle('hidden', hidden <= 0);
+            galleryMoreLabel.textContent = showAll
+                ? 'Tutup tampilan'
+                : `Lihat semua ${galleryItems.length} foto`;
         }
+
+        galleryMoreBtn.addEventListener('click', () => {
+            showAll = !showAll;
+            renderGrid();
+            if (!showAll) {
+                galleryGrid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        });
 
         renderGallery('all');
         // --- End of Dynamic Gallery ---
